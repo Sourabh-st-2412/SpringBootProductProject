@@ -1,6 +1,7 @@
 package com.ProductManagementSystem.dao;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -21,4 +22,14 @@ public class ProductDao {
 	public List<Product> findAll(){
 		return jpa.findAll();
 	}
+	
+	public String updateProduct(Product p) {
+		jpa.save(p);
+		return "Update Success "+p.getId()+" "+p.getName()+" "+p.getPrice()+" "+p.getQuantity();
+	}
+	
+	public Optional<Product> findById(int id){
+		return jpa.findById(id);
+	}
+	
 }
